@@ -6,12 +6,9 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        // Ubah dari 'peminjamans' menjadi 'peminjaman'
+
         Schema::table('peminjaman', function (Blueprint $table) {
             $table->string('StatusPeminjaman')->default('Pending')->change();
         });

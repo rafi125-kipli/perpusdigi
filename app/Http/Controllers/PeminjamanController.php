@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\Auth;
 
 class PeminjamanController extends Controller
 {
-    /**
-     * Tampilkan semua riwayat peminjaman (Admin & Petugas)
-     */
     public function index()
     {
         $peminjaman = Peminjaman::with(['user', 'buku'])->latest()->get();
@@ -33,9 +30,6 @@ class PeminjamanController extends Controller
         return view('peminjaman.index', compact('peminjaman'));
     }
 
-    /**
-     * Tampilkan riwayat peminjaman khusus untuk User login
-     */
     public function userIndex()
     {
         $peminjaman = Peminjaman::with('buku')
@@ -58,9 +52,6 @@ class PeminjamanController extends Controller
         return view('user.peminjaman', compact('peminjaman'));
     }
 
-    /**
-     * FUNGSI BARU: User mengajukan pinjaman (Status Pending)
-     */
     public function storeUser(Request $request, $id)
     {
         $buku = Buku::findOrFail($id);
@@ -69,7 +60,6 @@ class PeminjamanController extends Controller
             return redirect()->back()->with('error', 'Maaf, stok buku sedang habis.');
         }
 
-        // Cek apakah user sudah punya pinjaman/pengajuan aktif untuk buku ini
         $cek = Peminjaman::where('UserID', Auth::id())
             ->where('BukuID', $id)
             ->whereIn('StatusPeminjaman', ['Pending', 'Dipinjam'])
@@ -91,9 +81,6 @@ class PeminjamanController extends Controller
         return redirect()->back()->with('success', 'Permintaan pinjam berhasil dikirim. Menunggu konfirmasi petugas.');
     }
 
-    /**
-     * FUNGSI BARU: Admin/Petugas menyetujui pinjaman
-     */
     public function approve($id)
     {
         $peminjaman = Peminjaman::findOrFail($id);
@@ -107,7 +94,6 @@ class PeminjamanController extends Controller
             'StatusPeminjaman' => 'Dipinjam'
         ]);
 
-        // Stok baru berkurang setelah di-ACC
         $buku->decrement('Stok');
 
         return redirect()->back()->with('success', 'Peminjaman berhasil disetujui.');
@@ -120,9 +106,7 @@ class PeminjamanController extends Controller
         return view('peminjaman.create', compact('buku', 'user'));
     }
 
-    /**
-     * Simpan transaksi pinjam oleh Admin (Langsung Dipinjam)
-     */
+
     public function store(Request $request)
     {
         $request->validate([
@@ -193,7 +177,6 @@ class PeminjamanController extends Controller
     public function destroy($id)
     {
         $peminjaman = Peminjaman::findOrFail($id);
-        // Jika dihapus saat status masih Dipinjam, kembalikan stok
         if ($peminjaman->StatusPeminjaman == 'Dipinjam') {
             Buku::where('BukuID', $peminjaman->BukuID)->increment('Stok');
         }

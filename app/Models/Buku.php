@@ -20,20 +20,11 @@ class Buku extends Model
         'Stok',
     ];
 
-    /**
-     * Relasi ke kategori (Many to Many)
-     * Menggunakan tabel pivot 'kategoribuku_relasi'
-     */
     public function kategori()
     {
-        // Pastikan model 'Kategori' juga menggunakan primaryKey 'KategoriID'
         return $this->belongsToMany(Kategori::class, 'kategoribuku_relasi', 'BukuID', 'KategoriID');
     }
 
-    /**
-     * Relasi ke ulasan (One to Many)
-     * Menggunakan foreign key 'BukuID'
-     */
     public function ulasan()
     {
         return $this->hasMany(UlasanBuku::class, 'BukuID', 'BukuID');

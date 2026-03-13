@@ -12,8 +12,6 @@ return new class extends Migration
             $table->id('KategoriBukuID');
             $table->unsignedBigInteger('BukuID');
             $table->unsignedBigInteger('KategoriID');
-            
-            // Foreign Key
             $table->foreign('BukuID')->references('BukuID')->on('buku')->onDelete('cascade');
             $table->foreign('KategoriID')->references('KategoriID')->on('kategoribuku')->onDelete('cascade');
             $table->timestamps();

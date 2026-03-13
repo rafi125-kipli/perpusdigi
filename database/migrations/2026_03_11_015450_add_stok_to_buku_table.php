@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('buku', function (Blueprint $table) {
-            $table->integer('Stok')->default(0); // Tambah kolom stok
+            $table->integer('Stok')->default(0);
         });
     }
 

@@ -13,14 +13,12 @@ class AdminController extends Controller
         return view('dashboard');
     }
 
-    // Menampilkan halaman daftar petugas
     public function indexPetugas()
     {
         $petugas = User::where('role', 'petugas')->get();
         return view('admin.petugas', compact('petugas'));
     }
 
-    // Admin mendaftarkan petugas baru
     public function storePetugas(Request $request)
     {
         $request->validate([
@@ -38,7 +36,7 @@ class AdminController extends Controller
             'NamaLengkap' => $request->NamaLengkap,
             'Alamat' => $request->Alamat,
             'role' => 'petugas',
-            'is_verified' => true, // Langsung aktif karena dibuat Admin
+            'is_verified' => true, 
         ]);
 
         return back()->with('success', 'Petugas baru berhasil didaftarkan!');

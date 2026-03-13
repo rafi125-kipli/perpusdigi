@@ -9,21 +9,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('peminjaman', function (Blueprint $table) {
-            $table->id('PeminjamanID'); // Primary Key sesuai skema kamu
-            
-            // Kolom Foreign Key
+            $table->id('PeminjamanID'); 
             $table->unsignedBigInteger('UserID');
             $table->unsignedBigInteger('BukuID');
-            
-            // Kolom Data
             $table->date('TanggalPeminjaman');
             $table->date('TanggalPengembalian')->nullable();
             $table->string('StatusPeminjaman', 50);
-            $table->integer('Denda')->default(0); // Tambahan fitur denda
+            $table->integer('Denda')->default(0); 
             
             $table->timestamps();
 
-            // PENTING: Referensikan ke UserID, bukan id
             $table->foreign('UserID')->references('UserID')->on('users')->onDelete('cascade');
             $table->foreign('BukuID')->references('BukuID')->on('buku')->onDelete('cascade');
         });

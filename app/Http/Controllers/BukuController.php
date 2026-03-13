@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\Auth;
 
 class BukuController extends Controller
 {
-    /**
-     * Menampilkan daftar buku untuk Admin
-     */
     public function index()
     {
         $buku = Buku::with('kategori')->get();
@@ -21,18 +18,12 @@ class BukuController extends Controller
         return view('buku.index', compact('buku', 'kategori'));
     }
 
-    /**
-     * Menampilkan form tambah buku
-     */
     public function create()
     {
         $kategori = Kategori::all();
         return view('buku.create', compact('kategori'));
     }
 
-    /**
-     * Menyimpan data buku baru
-     */
     public function store(Request $request)
     {
         $request->validate([
@@ -53,23 +44,16 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('success', 'Buku berhasil ditambahkan!');
     }
 
-    /**
-     * Menampilkan form edit buku
-     */
+ 
     public function edit($id)
     {
         $buku = Buku::with('kategori')->findOrFail($id);
         $kategori = Kategori::all();
-
-        // Ambil hanya ID kategori yang sudah dimiliki buku ini
         $selectedKategori = $buku->kategori->pluck('KategoriID')->toArray();
 
         return view('buku.edit', compact('buku', 'kategori', 'selectedKategori'));
     }
 
-    /**
-     * Memperbarui data buku
-     */
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -91,9 +75,6 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('success', 'Data buku berhasil diperbarui!');
     }
 
-    /**
-     * Menghapus buku
-     */
     public function destroy($id)
     {
         $buku = Buku::findOrFail($id);
@@ -103,9 +84,6 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('success', 'Buku berhasil dihapus!');
     }
 
-    /**
-     * Fungsi Peminjaman untuk User
-     */
     public function pinjamBuku($id)
     {
         $buku = Buku::findOrFail($id);
@@ -125,9 +103,6 @@ class BukuController extends Controller
         return redirect()->route('home')->with('error', 'Stok habis!');
     }
 
-    /**
-     * Fitur Moderasi Ulasan untuk Admin
-     */
     public function ulasan()
     {
         $ulasan = UlasanBuku::with(['user', 'buku'])->latest()->get();

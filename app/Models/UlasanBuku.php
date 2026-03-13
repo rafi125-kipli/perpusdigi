@@ -13,18 +13,11 @@ class UlasanBuku extends Model
     protected $primaryKey = 'UlasanID';
     protected $fillable = ['UserID', 'BukuID', 'Ulasan', 'Rating'];
 
-    /**
-     * Relasi ke User
-     * Parameter: (ModelTarget, ForeignKey_di_tabel_ini, OwnerKey_di_tabel_target)
-     */
     public function user()
     {
         return $this->belongsTo(User::class, 'UserID', 'UserID');
     }
 
-    /**
-     * Relasi ke Buku
-     */
     public function buku()
     {
         return $this->belongsTo(Buku::class, 'BukuID', 'BukuID');

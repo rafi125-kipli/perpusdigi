@@ -11,7 +11,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Mendaftarkan alias middleware agar bisa digunakan di routes/web.php
         $middleware->alias([
             'checkrole' => \App\Http\Middleware\CheckRole::class,
         ]);
